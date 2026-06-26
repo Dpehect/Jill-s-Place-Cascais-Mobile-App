@@ -1,5 +1,10 @@
 # Jill's Place Cascais Mobile Application Design Showcase
 
+
+https://github.com/user-attachments/assets/b0590a7f-d545-46f8-b333-2b8cd7dfb4ea
+
+
+
 This repository contains a premium, high-fidelity UI/UX design showcase for the Jill's Place Cascais mobile application. Built using modern iOS development paradigms and advanced SwiftUI features, the application demonstrates a cohesive, tactile, and highly interactive interface. 
 
 The application utilizes a sophisticated color scheme tailored to the Cascais coast: Deep Navy for professional presence, Warm Cream and Coast Teal for accessibility, and a single vivid Electric Blue accent.
