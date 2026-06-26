@@ -63,7 +63,7 @@ A floating sparkle icon launches the Showcase Controller, letting reviewers inst
 
 Below is the video recording capturing the preloader splash sequence, the Azulejos transition, and the main dashboard navigation:
 
-<video src="showcase.mp4" width="100%" controls autoplay loop muted></video>
+<video src="https://raw.githubusercontent.com/Dpehect/Jill-s-Place-Cascais-Mobile-App/main/showcase.mp4" width="100%" controls autoplay loop muted></video>
 
 ---
 
