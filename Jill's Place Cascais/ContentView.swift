@@ -14,6 +14,7 @@ struct ContentView: View {
     @State private var currentTab: TabItem = .pulse          // Active tab route
     @State private var showSecurityGate = false
     @State private var showShowcasePanel = false
+    @State private var isAutoplayActive = true
     
     // Gallery images mock structure
     let galleryImages = [
@@ -152,6 +153,9 @@ struct ContentView: View {
                     }
                 }
             }
+        }
+        .onAppear {
+            runAutoplayShowcase()
         }
     }
     
@@ -339,6 +343,71 @@ struct ContentView: View {
             .cornerRadius(16)
         }
         .buttonStyle(TactileButtonStyle())
+    }
+    
+    private func runAutoplayShowcase() {
+        guard isAutoplayActive else { return }
+        
+        // Time 0.0s: Splash is running
+        
+        // Time 4.2s: Splash finishes, show Home screen
+        DispatchQueue.main.asyncAfter(deadline: .now() + 4.2) {
+            withAnimation(.spring(response: 0.6, dampingFraction: 0.8)) {
+                isSplashFinished = true
+                currentTab = .pulse
+            }
+        }
+        
+        // Time 9.0s: Switch to Child Dashboard (progress & live stream)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 9.0) {
+            withAnimation(.spring(response: 0.6, dampingFraction: 0.8)) {
+                currentTab = .dashboard
+            }
+        }
+        
+        // Time 14.0s: Switch to Appointments
+        DispatchQueue.main.asyncAfter(deadline: .now() + 14.0) {
+            withAnimation(.spring(response: 0.6, dampingFraction: 0.8)) {
+                currentTab = .appointments
+            }
+        }
+        
+        // Time 19.0s: Switch to Chat/Announcements
+        DispatchQueue.main.asyncAfter(deadline: .now() + 19.0) {
+            withAnimation(.spring(response: 0.6, dampingFraction: 0.8)) {
+                currentTab = .messages
+            }
+        }
+        
+        // Time 24.0s: Switch to Financial Portal
+        DispatchQueue.main.asyncAfter(deadline: .now() + 24.0) {
+            withAnimation(.spring(response: 0.6, dampingFraction: 0.8)) {
+                currentTab = .billing
+            }
+        }
+        
+        // Time 29.0s: Switch to Gallery
+        DispatchQueue.main.asyncAfter(deadline: .now() + 29.0) {
+            withAnimation(.spring(response: 0.6, dampingFraction: 0.8)) {
+                currentTab = .gallery
+            }
+        }
+        
+        // Time 33.0s: Open Security Gate Modal Flow
+        DispatchQueue.main.asyncAfter(deadline: .now() + 33.0) {
+            withAnimation(.spring(response: 0.6, dampingFraction: 0.8)) {
+                showSecurityGate = true
+            }
+        }
+        
+        // Time 39.0s: Dismiss Security Gate & end autoplay
+        DispatchQueue.main.asyncAfter(deadline: .now() + 39.0) {
+            withAnimation(.spring(response: 0.6, dampingFraction: 0.8)) {
+                showSecurityGate = false
+                isAutoplayActive = false
+                currentTab = .pulse // return to home
+            }
+        }
     }
 }
 
