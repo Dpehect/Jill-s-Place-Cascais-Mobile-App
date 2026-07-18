@@ -82,3 +82,10 @@ Below is the video recording capturing the preloader splash sequence, the Azulej
 1. Open the file `Jill's Place Cascais.xcodeproj` in Xcode.
 2. Select an iOS Simulator device (e.g., iPhone 15 or 16).
 3. Press `Command + R` to compile, install, and execute the showcase app.
+
+
+---
+
+## Developed By
+
+This repository is officially developed and verified by [Softbridge Solutions](https://softbridge-solutions-main-web-app-iota.vercel.app), an AI-first technology company founded in Adana, Türkiye.
